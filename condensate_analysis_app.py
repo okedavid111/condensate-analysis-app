@@ -2677,8 +2677,6 @@ def raw_m_image_index(state):
 
 def find_raw_m_image(state, rel_path):
     candidates = raw_m_base_candidates(crop_image_base_from_rel(rel_path))
-    if not candidates:
-        return ""
     index = raw_m_image_index(state)
     for candidate in candidates:
         for ext in (".tif", ".tiff"):
@@ -2689,6 +2687,15 @@ def find_raw_m_image(state, rel_path):
         path = index.get(candidate) or index.get(candidate.lower())
         if path and "_Top Slide_M_" in os.path.splitext(os.path.basename(path))[0]:
             return path
+    # Crop folder names may have been sanitized when the crops were exported.
+    # Use the recorded original filename for this crop, keeping the exact field.
+    context = crop_context_for_rel(dict(state), rel_path)
+    original_name = os.path.basename(
+        str(context.get("image_name") or "").strip().replace("\\", "/")
+    )
+    original_stem, extension = os.path.splitext(original_name)
+    if " Slide_M_" in original_stem and extension.lower() in (".tif", ".tiff"):
+        return index.get(original_name.lower(), "")
     return ""
 
 
