@@ -1,5 +1,7 @@
 # Condensate Analysis App
 
+**For general fluorescence microscopy:** The standalone Fiji/ImageJ PCC/Manders workflow measures Pearson correlation and directional Manders overlap between diffuse fluorescent markers in reviewed regions of interest. No condensate or puncta detection is required. Assign both channels **Marker / protein signal**, select their pair and **Raw cropped image**, and run **Real Fiji PCC/Manders only**.
+
 Version 1.0.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24293415.svg)](https://doi.org/10.5281/zenodo.24293415)
