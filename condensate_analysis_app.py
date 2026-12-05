@@ -8010,6 +8010,11 @@ Real Fiji PCC/Manders results: {html_escape(derived_output_root)}</div>
 		<option value="auto_cleaned" {'selected' if normalize_analysis_input_mode(state.get('analysis_input_mode', 'raw')) == 'auto_cleaned' else ''}>Auto-cleaned image</option>
 		</select></label>
 		<div id="analysisInputSaveStatus" class="small">This one choice is used by PCC/Manders and count/size.</div>
+		<div class="small" id="channel-cleaning-guide">
+			<b>Raw cropped image:</b> Uses all channels before background cleaning.<br>
+			<b>Auto-cleaned image:</b> Cleans channels set to <b>Condensate / puncta</b> and keeps <b>Marker / protein signal</b> channels raw.<br>
+			For condensate vs. diffuse marker, assign those roles and choose <b>Auto-cleaned image</b> to clean the condensate channel while preserving diffuse fluorescence. This setting cleans both channels in a condensate-vs.-condensate pair. For two diffuse markers, choose <b>Raw cropped image</b>. Check the preview before running the analysis.
+		</div>
 		<label>PCC/Manders channel pair<br>
 	<select name="pcc_pair_mode">
 	<option value="red_green" {'selected' if state.get('pcc_pair_mode', 'red_green') == 'red_green' else ''}>Compare red vs green</option>
