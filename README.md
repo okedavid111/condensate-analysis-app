@@ -1,23 +1,21 @@
 # Condensate Analysis App
 
-**For general fluorescence microscopy:** The standalone Fiji/ImageJ PCC/Manders workflow measures Pearson correlation and directional Manders overlap between diffuse fluorescent markers in reviewed regions of interest. No condensate or puncta detection is required. Assign both channels **Marker / protein signal**, select their pair and **Raw cropped image**, and run **Real Fiji PCC/Manders only**.
-
 Version 1.0.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24293415.svg)](https://doi.org/10.5281/zenodo.24293415)
 
 The Condensate Analysis App is a cross-platform, local Python application for reproducible microscopy image review, cleaning, segmentation, colocalization, and condensate quantification. It replaces manual Photoshop background cleanup with documented NumPy, SciPy, and scikit-image processing and programmatically runs the required Fiji/ImageJ operations.
 
-The app was developed for two- and three-channel fluorescence TIFF images. It provides:
+## What the app can do
 
-- cell/ROI selection, cropping, and blinded keep/reject quality control;
-- interactive channel cleaning with saved per-image parameters and raw-versus-cleaned previews;
-- nuclear and cellular ROI segmentation, puncta detection, and watershed separation;
-- Fiji/ImageJ JACoP Pearson correlation and directional Manders colocalization;
-- Fiji Analyze Particles condensate count, area, and equivalent-diameter measurements;
-- manual ROI-based partition-coefficient measurements;
-- fixed-cell MS2/condensate intensity and distance measurements; and
-- auditable QC overlays and Excel exports.
+- **Colocalization:** Fiji/ImageJ Pearson correlation and directional Manders coefficients for **condensate vs. marker**, **condensate vs. condensate**, and **diffuse marker vs. diffuse marker**. The diffuse-marker workflow requires no condensate detection. Run PCC/Manders on its own or with condensate count/size.
+- **Image preparation and review:** Two- and three-channel fluorescence TIFFs, cell or nuclear ROI selection and cropping, blinded keep/reject review, and interactive background cleaning with raw/cleaned previews and saved settings.
+- **Condensate count and size:** Puncta detection, watershed separation, and Fiji Analyze Particles measurements of counts, area, and equivalent diameter.
+- **Manual partition coefficients:** ROI-based comparison of condensate and dilute-phase fluorescence with a background reference.
+- **Fixed-cell MS2 and condensate measurements:** Fluorescence intensity and distances, manual annotations, optional nuclear segmentation, and raw intensity inputs.
+- **Quality control and reporting:** Reviewable masks and overlays, recorded thresholds and channel assignments, and Excel exports.
+
+For two diffuse markers, set both channels to **Marker / protein signal**, select the pair and **Raw cropped image**, then click **Run Real Fiji PCC/Manders only**.
 
 The original TIFF images are not overwritten. Cleaned images are saved as derived files and can be selected as inputs for subsequent PCC/Manders and condensate count/size analyses. Workflows that require raw intensity values retain a separately selectable raw or untouched-acquisition source.
 
