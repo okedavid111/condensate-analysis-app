@@ -15,7 +15,13 @@ The Condensate Analysis App is a cross-platform, local Python application for re
 - **Fixed-cell MS2 and condensate measurements:** Fluorescence intensity and distances, manual annotations, optional nuclear segmentation, and raw intensity inputs.
 - **Quality control and reporting:** Reviewable masks and overlays, recorded thresholds and channel assignments, and Excel exports.
 
-For two diffuse markers, set both channels to **Marker / protein signal**, select the pair and **Raw cropped image**, then click **Run Real Fiji PCC/Manders only**.
+### Choosing the input for each colocalization pairing
+
+- **Condensate vs. diffuse marker:** Set the condensate channel to **Condensate / puncta** and the diffuse channel to **Marker / protein signal**. Choose **Auto-cleaned image** to clean the condensate channel and preserve the raw diffuse fluorescence in the same crop.
+- **Condensate vs. condensate:** Set both channels to **Condensate / puncta**. Choose **Auto-cleaned image** to clean both.
+- **Diffuse marker vs. diffuse marker:** Set both channels to **Marker / protein signal** and choose **Raw cropped image** to compare their fluorescence before background cleaning.
+
+**Raw cropped image** uses every channel before background cleaning. **Auto-cleaned image** applies cleaning only to channels assigned **Condensate / puncta**. Check the raw-versus-cleaned preview before running PCC/Manders or count/size.
 
 The original TIFF images are not overwritten. Cleaned images are saved as derived files and can be selected as inputs for subsequent PCC/Manders and condensate count/size analyses. Workflows that require raw intensity values retain a separately selectable raw or untouched-acquisition source.
 
