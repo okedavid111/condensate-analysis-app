@@ -7814,6 +7814,18 @@ summary {{ cursor:pointer; font-weight:bold; color:#333; }}
 </head>
 <body>
 <h1>Condensate Analysis App</h1>
+<section class="panel" aria-labelledby="app-capabilities">
+<h2 id="app-capabilities">What this app can do</h2>
+<p>Analyze two- and three-channel fluorescence TIFF images for general fluorescence microscopy and condensate studies.</p>
+<ul>
+  <li><b>Colocalization:</b> Pearson correlation and directional Manders overlap for <b>condensate vs. marker</b>, <b>condensate vs. condensate</b>, and <b>diffuse marker vs. diffuse marker</b>. Compare two diffuse markers with the standalone PCC/Manders workflow, without condensate detection.</li>
+  <li><b>Image preparation and review:</b> Select and crop cell or nuclear regions of interest, review crops blind, and compare raw and background-cleaned previews.</li>
+  <li><b>Condensate count and size:</b> Detect puncta, separate touching particles, and measure counts, area, and equivalent diameter. Run independently or with PCC/Manders.</li>
+  <li><b>Manual partition coefficient:</b> Compare condensate and dilute-phase fluorescence using traced regions and a background reference.</li>
+  <li><b>Fixed-cell MS2 and condensate measurements:</b> Measure fluorescence intensity and distances with manual annotations, optional nuclear segmentation, and raw intensity inputs.</li>
+  <li><b>Quality control and export:</b> Review masks and overlays, preserve analysis settings, and export results to Excel.</li>
+</ul>
+</section>
 <div class="boundary-recovery-banner" id="boundaryRecoveryBuildBanner">
   <span class="active-label">✓ UPDATED PUNCTA BOUNDARY RECOVERY IS ACTIVE</span>
   <span class="build-label">Build: {html_escape(APP_BUILD_ID)}</span>
